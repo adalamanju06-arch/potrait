@@ -1,0 +1,13 @@
+{
+  "name": "living-ascii",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive ASCII portrait studio",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check app.js && node --check server.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="Turn a photograph into a living work of ASCII art. A private, interactive portrait studio.">
+  <title>Living ASCII — Portraits in motion</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/sample.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Living ASCII home"><span class="brand-icon">a<span>✳</span></span> living<span class="brand-ascii">ascii</span><span class="version">STUDIO / 01</span></a>
+    <div class="top-right"><span class="local"><i></i> LOCAL BY DESIGN</span></div>
+  </header>
+  <main>
+    <section class="intro"><div><div class="eyebrow"><span></span> A LITTLE CODE. A LITTLE SOUL.</div><h1>Portraits, <em>in motion.</em></h1><p>A thousand characters. One unmistakably you.</p></div><div class="intro-note">An experiment in digital expression.<br>Made of type. Brought to life by you.</div></section>
+    <div class="workspace">
+      <section class="preview" aria-label="Live ASCII portrait preview">
+        <div class="canvas-toolbar"><span><i class="live-dot"></i><span id="live-label">LIVE PREVIEW</span></span><span id="canvas-label">01 / THE MUSE</span><button id="fullscreen" class="icon-button" title="Toggle fullscreen" aria-label="Toggle preview fullscreen">⛶</button></div>
+        <div class="stage" id="stage"><canvas id="portrait" aria-label="Animated ASCII portrait. Move the pointer to interact, or click for a ripple." role="img"></canvas><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><div class="stage-caption"><span>HUMAN, REIMAGINED.</span><span id="coordinates">X 0.500 &nbsp; Y 0.500</span></div><div id="drop-overlay">Drop your portrait here<span>JPG, PNG, WebP, or GIF</span></div><div id="calibration" hidden><span id="calibration-text"></span><button id="cancel-calibration">Cancel</button></div></div>
+        <div class="transport"><div class="transport-buttons"><button id="play" class="icon-button" aria-label="Pause animation" title="Pause (Space)">Ⅱ</button><button id="replay" class="icon-button" aria-label="Replay reveal" title="Replay reveal (R)">↺</button><span class="transport-separator"></span><span id="mode-label">Organic flow</span></div><div class="interaction-hint"><span>↖</span> Move to interact <b>·</b> Click to ripple</div><div class="frame-info"><span id="fps">60</span> FPS <i></i> <span id="character-count">0</span> GLYPHS</div></div>
+      </section>
+      <aside class="controls" aria-label="Portrait settings">
+        <div class="panel-heading"><h2>Make it yours</h2><span>↗</span></div>
+        <section class="control-section source-section"><div class="section-label"><span>01</span><h3>Source image</h3></div><button id="upload" class="upload"><span class="upload-icon">↥</span><strong>Drop a photo, or browse</strong><span>JPG, PNG, WEBP · UP TO 20 MB</span></button><input type="file" id="file" accept="image/*" hidden><div class="source-bottom"><span id="source-name"><i></i> The muse <small>· sample portrait</small></span><button id="reset-photo" title="Restore sample portrait" aria-label="Restore sample portrait">↺</button></div><button id="calibrate" class="text-button">◎ &nbsp; Set eye tracking <span>3 clicks ↗</span></button></section>
+        <section class="control-section"><div class="section-label"><span>02</span><h3>Animation</h3></div><div class="mode-grid" role="group" aria-label="Animation style"><button class="mode active" data-mode="organic" aria-pressed="true"><span aria-hidden="true">≈</span>Organic</button><button class="mode" data-mode="wave" aria-pressed="false"><span aria-hidden="true">≋</span>Wave</button><button class="mode" data-mode="orbit" aria-pressed="false"><span aria-hidden="true">◎</span>Orbit</button></div><label class="slider-label" for="speed">Motion speed <output id="speed-value">1.0×</output></label><input id="speed" type="range" min="0.2" max="2" step="0.1" value="1"><div class="range-captions"><span>Slow & steady</span><span>A little restless</span></div></section>
+        <section class="control-section"><div class="section-label"><span>03</span><h3>Character & color</h3></div><label class="slider-label" for="detail">Character density <output id="detail-value">Balanced</output></label><input id="detail" type="range" min="60" max="150" step="10" value="100"><div class="range-captions"><span>Abstract</span><span>Detailed</span></div><div class="palette-label">Color palette <span id="palette-name">Warm ivory</span></div><div class="palettes" role="group" aria-label="Color palette"><button class="swatch active" data-palette="ivory" style="--swatch:#dfd7c3" aria-label="Warm ivory" aria-pressed="true"></button><button class="swatch" data-palette="lime" style="--swatch:#d0ee8b" aria-label="Electric lime" aria-pressed="false"></button><button class="swatch" data-palette="amber" style="--swatch:#e9b478" aria-label="Soft amber" aria-pressed="false"></button><button class="swatch" data-palette="lavender" style="--swatch:#b6a6e2" aria-label="Lavender" aria-pressed="false"></button><button class="swatch" data-palette="ice" style="--swatch:#9cd2df" aria-label="Glacier blue" aria-pressed="false"></button><button class="swatch original" data-palette="original" aria-label="Original colors" aria-pressed="false"></button></div><div class="toggle-row"><label for="glow">Soft glow</label><input id="glow" type="checkbox" role="switch" checked></div><div class="toggle-row"><label for="pointer">Cursor interaction</label><input id="pointer" type="checkbox" role="switch" checked></div></section>
+        <div class="export-section"><button id="export">Save a moment <span>↓</span></button><span>EXPORT PNG <b>·</b> YOUR ART, YOURS TO KEEP</span></div>
+      </aside>
+    </div>
+    <footer><span><span class="footer-star">✳</span> Pixels become characters. Characters become you.</span><span>NO UPLOADS. NO ACCOUNTS. JUST ART. <span class="footer-lock">⌑</span></span></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

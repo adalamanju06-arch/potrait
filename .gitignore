@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Living ASCII
+node_modules/
+test-results/
+playwright-report/
+*.log
+my-portrait.*
