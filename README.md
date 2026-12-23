@@ -24,6 +24,18 @@ npm start
 
 Open **http://localhost:5173**. No package installation is needed to run the app. You can also open `index.html` directly.
 
+## Deploy to Vercel
+
+Import this GitHub repository into Vercel and keep the **Root Directory** at the repository root (blank or `.`). The committed `vercel.json` configures the project as a static website:
+
+- Framework preset: **Other** (`framework: null`).
+- Build command: `npm run build`.
+- Output directory: `dist`.
+
+The build copies the homepage, styles, JavaScript, and bundled sample image into `dist`. Vercel serves these files directly; `npm start` is only for local development. Pushes to the connected production branch trigger a new deployment. If you change Vercel project settings, redeploy to apply them.
+
+To check the deployment output locally, run `npm run build` and inspect `dist/index.html`.
+
 ## Make a portrait
 
 - Browse for an image, or drop one anywhere on the page. Photos are decoded locally and never uploaded or stored.
@@ -59,6 +71,8 @@ app.js                     ASCII rendering, animation, and controls
 assets/muse.jpg            Public-domain sample image
 assets/sample.js           Embedded sample for direct file opening
 server.cjs                 Local development server
+build.cjs                  Static production build
+vercel.json                Vercel build and output settings
 tests/studio.spec.cjs       Browser interaction tests
 playwright.config.cjs      Browser test configuration
 ```
