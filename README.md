@@ -1,6 +1,6 @@
 # Living ASCII
 
-A browser-based studio that turns photos into animated ASCII portraits. Built with plain HTML, CSS, and JavaScript, with an interactive canvas renderer and a responsive editing interface.
+A browser-based studio that turns photos and videos into animated ASCII art. Built with plain HTML, CSS, and JavaScript, with an interactive canvas renderer and a responsive editing interface.
 
 ## Features
 
@@ -8,7 +8,8 @@ A browser-based studio that turns photos into animated ASCII portraits. Built wi
 - Three smoothly blended animation styles: Organic, Wave, and Orbit.
 - Breathing, blinking, eye tracking, cursor interaction, and click ripples.
 - Six color palettes, adjustable character density and motion speed, and optional glow.
-- Local photo selection and drag-and-drop, plus a bundled sample portrait.
+- Local photo and video selection and drag-and-drop, plus a bundled sample portrait.
+- Frame-by-frame ASCII video with play/pause, seeking, restart, playback speed, loop, and mute controls.
 - PNG export, fullscreen preview, keyboard shortcuts, and reduced-motion support.
 - No accounts, photo uploads, API keys, or runtime dependencies.
 
@@ -48,6 +49,16 @@ Shortcuts: **Space** pause/resume, **R** replay particle reveal, **C** calibrate
 
 ## Animation
 
+### Video
+
+Drop a browser-supported video (MP4/H.264 and WebM recommended, up to 100 MB) or choose it through the file picker. Video frames are sampled locally at up to 30 frames per second; actual performance depends on your device and character density. Organic mode preserves the video's own movement, while Wave and Orbit add effects. Video keeps the original background rather than applying photo background removal.
+
+Use the timeline to seek, the transport buttons to pause or restart, and the playback menu to change video speed. The motion-speed slider controls added effects separately. Videos start muted and loop by default; use **Unmute** to hear the original audio. Playback pauses in hidden tabs. Reduced-motion preferences start videos paused; press Play to watch.
+
+**Save a moment** exports the current ASCII video frame as a PNG. Exporting a full converted video is not included. Eye calibration is available only for photos; videos already contain natural facial motion. Codec support varies by browser, so an unsupported MOV/HEVC clip may need conversion to H.264 MP4 first.
+
+### Photo effects
+
 The renderer samples image luminance with local contrast enhancement, removes edge-connected white backgrounds, and maps pixels to characters. Deterministic particles follow curved paths into the portrait during a staggered reveal. Time-based breathing, spatially coherent wind, pointer smoothing, bounded ripple propagation, eye blinking, and layered parallax animate the result. Rendering pauses in hidden tabs; reduced-motion preferences disable displacement and the opening reveal. Density is bounded for panoramic images, and photos are downsampled before processing.
 
 The sample is Johannes Vermeer's **Girl with a Pearl Earring**, circa 1665, a public-domain painting in the Mauritshuis collection. [Image and public-domain information on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg). The local sample allows the app to run without an image service. Google Fonts is optional; system fallback fonts work offline.
@@ -81,4 +92,4 @@ playwright.config.cjs      Browser test configuration
 
 Selected photos are processed in memory in your browser. They are not sent to a server or saved by the app; refreshing the page resets the image and calibration. Saving a PNG downloads a file to your device. Google Fonts may make a font request; the application also works with fallback fonts offline.
 
-Image limitations: JPG, PNG, WebP and other browser-decodable images up to 20 MB / 60 megapixels. GIF input uses a still frame. Eye tracking is a stylized approximation, not a generated face video. Best results come from a clearly lit head-and-shoulders portrait. PNG export is a still image; video export is not included.
+Image limitations: JPG, PNG, WebP and other browser-decodable images up to 20 MB / 60 megapixels. GIF input uses a still frame. Eye tracking is a stylized approximation, not a generated face video. Best photo results come from a clearly lit head-and-shoulders portrait. PNG export is a still image; recording or downloading the full ASCII video is not included.
